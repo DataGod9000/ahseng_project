@@ -1,0 +1,34 @@
+/* Single source of truth for colour, type, radius and shadow tokens.
+   See docs/design/DESIGN_SYSTEM.md. */
+@theme inline {
+  /* surfaces */
+  --color-ivory: #fbf8f2;
+  --color-surface: #ffffff;
+  --color-sage-tint: #e9eee4;
+  --color-sand: #efe7da;
+  /* text */
+  --color-ink: #17241d;
+  --color-text-2: #45534a;
+  --color-muted: #5f6b63;
+  /* brand */
+  --color-forest: #20432f;
+  --color-forest-hover: #163224;
+  --color-sage: #5f7a62;
+  --color-brass: #85591f;
+  /* lines and states */
+  --color-line: #e3ddd1;
+  --color-line-strong: #8b897f;
+  --color-focus: #2f6b4a;
+  --color-success: #23613f;
+  --color-warning: #8a4b0f;
+  --color-error: #a32a24;
+  --color-disabled: #b9bdb6;
+
+  --font-display: var(--font-gloock), Georgia, serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+
+  --radius-control: 10px;
+  --radius-media: 14px;
+
+  --shadow-float: 0 12px 32px -16px rgb(23 36 29 / 0.28);
+}
