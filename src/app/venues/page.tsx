@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { eyebrow } from "@/components/ui/styles";
+import { emptyFilters } from "@/lib/filters";
 import { Explorer } from "./explorer";
 
-export const metadata: Metadata = { title: "Venues" };
+export const metadata: Metadata = { title: "Wedding venues" };
 
 export default async function VenuesPage({
   searchParams,
@@ -11,12 +11,19 @@ export default async function VenuesPage({
 }) {
   const params = await searchParams;
   const one = (key: string) => (typeof params[key] === "string" ? params[key] : "");
-  const initial = { q: one("q"), type: one("type"), guests: one("guests"), budget: one("budget") };
+  const guests = Number(one("guests")) || undefined;
+  const initial = {
+    ...emptyFilters,
+    q: one("q"),
+    types: one("type") ? [one("type")] : [],
+    budget: one("budget"),
+    fitsOnly: guests !== undefined,
+  };
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
-      <p className={eyebrow}>Discover</p>
-      <h1 className="mt-2 text-3xl sm:text-5xl">Wedding venues in Singapore</h1>
-      <Explorer key={JSON.stringify(initial)} initial={initial} />
+    <div className="shell pt-10">
+      <h1>Wedding venues in Singapore</h1>
+      <p className="mt-2 text-text-2">Each one priced for your guest count, before GST.</p>
+      <Explorer key={JSON.stringify(params)} initial={initial} guests={guests} />
     </div>
   );
 }

@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { FitNotes, headline, priceText } from "@/components/venues/estimate";
 import { estimate, findVenue, photo, priceLabel, sgd, type Venue } from "@/data/venues";
 import { usePlan, useShortlist } from "@/lib/store";
 
@@ -12,53 +14,49 @@ export function Comparison({ ids }: { ids: string[] }) {
   const [saved] = useShortlist();
   const [plan] = usePlan();
   const chosen = ids.length ? ids : saved.length >= 2 ? saved : sample;
-  const columns = chosen
+  const columns = [...new Set(chosen)]
     .map(findVenue)
     .filter((v): v is Venue => v !== undefined)
     .slice(0, 3);
   const isSample = !ids.length && saved.length < 2;
 
-  const rows: [string, (v: Venue) => React.ReactNode][] = [
-    ["Style", (v) => v.type],
-    ["Location", (v) => v.area],
+  const rows: [string, (v: Venue) => ReactNode][] = [
     [
-      "Capacity",
-      (v) => (
-        <>
-          {v.min}–{v.max}
-          {(plan.guests < v.min || plan.guests > v.max) && (
-            <span className="mt-1 block text-sm text-amber-800">
-              Does not fit {plan.guests} guests
-            </span>
-          )}
-        </>
-      ),
+      `Estimate for ${plan.guests}`,
+      (v) => {
+        const best = headline(v, plan.guests);
+        return (
+          <>
+            <p className="price">{priceText(v, best?.total, plan.guests)}</p>
+            {best && <p className="text-sm text-muted">{best.pack.name}</p>}
+            <FitNotes venue={v} total={best?.total} guests={plan.guests} budget={plan.budget} />
+          </>
+        );
+      },
     ],
+    ["Location", (v) => `${v.area}, Singapore`],
+    ["Capacity", (v) => `${v.min}–${v.max} guests`],
+    ["Style and setting", (v) => `${v.type}. ${v.setting}.`],
     [
-      `Packages, estimated for ${plan.guests}`,
+      "Packages and inclusions",
       (v) =>
         v.packages.map((p) => {
-          const total = estimate(p, plan.guests);
+          const total = plan.guests > v.max ? undefined : estimate(p, plan.guests);
           return (
-            <div key={p.name} className="mb-5 last:mb-0">
-              <p className="text-sm text-steel">
-                {p.name} · {priceLabel(p)}
-              </p>
-              <p className="text-2xl font-medium text-ink-deep">
-                {total === undefined ? "On request" : sgd(total)}
-              </p>
-              <p className="text-sm text-steel">{p.inclusions.join(", ")}</p>
-              {total !== undefined && total > plan.budget && (
-                <p className="text-sm text-amber-800">{sgd(total - plan.budget)} over budget</p>
+            <div key={p.name} className="mb-4 last:mb-0">
+              <p className="font-bold">{p.name}</p>
+              <p className="text-sm">{priceLabel(p)}</p>
+              {total !== undefined && p.basis === "per-person" && (
+                <p className="text-sm">
+                  {sgd(total)} for {Math.max(plan.guests, p.minimum ?? 0)}
+                </p>
               )}
-              {p.minimum && plan.guests < p.minimum && (
-                <p className="text-sm text-amber-800">Charged at {p.minimum}-guest minimum</p>
-              )}
+              <p className="text-sm text-muted">{p.inclusions.join(", ")}</p>
             </div>
           );
         }),
     ],
-    ["Highlights", (v) => v.features.join(" · ")],
+    ["Amenities", (v) => v.features.join(", ")],
   ];
 
   if (columns.length === 0) {
@@ -74,68 +72,84 @@ export function Comparison({ ids }: { ids: string[] }) {
 
   return (
     <>
-      <p className="mt-4 text-steel">
-        {isSample
-          ? "Showing a sample comparison. Save two or more venues to compare your own."
-          : `Based on ${plan.guests} guests and a ${sgd(plan.budget)} venue budget.`}{" "}
-        <Link href="/plan" className="underline underline-offset-4">
+      <p className="mt-2 text-text-2">
+        {isSample ? "A sample comparison. Save two or more venues to compare your own. " : ""}
+        Priced for {plan.guests} guests against a {sgd(plan.budget)} budget.{" "}
+        <Link href="/plan" className="underline">
           Change
         </Link>
       </p>
-      <div
-        className="mt-8 overflow-x-auto"
-        role="region"
-        aria-label="Venue comparison table"
-        tabIndex={0}
-      >
-        <table className="w-full min-w-[42rem] table-fixed border-collapse text-left">
-          <thead>
-            <tr>
-              <td className="w-36" />
-              {columns.map((v) => (
-                <th key={v.slug} scope="col" className="px-3 pb-5 align-top font-normal">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
-                    <Image
-                      src={photo(v.photos[0])}
-                      alt=""
-                      fill
-                      sizes="360px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <Link href={`/venues/${v.slug}`} className="mt-3 block text-lg font-bold">
-                    {v.name}
-                  </Link>
+      <table className="mt-8 w-full table-fixed border-collapse text-left text-sm sm:text-base">
+        <caption className="sr-only">Side-by-side venue comparison</caption>
+        <colgroup>
+          <col className="hidden w-44 md:table-column" />
+          {columns.map((v) => (
+            <col key={v.slug} />
+          ))}
+        </colgroup>
+        <thead className="sticky top-16 z-10 bg-ivory">
+          <tr>
+            <td className="hidden border-b border-line md:table-cell" />
+            {columns.map((v) => (
+              <th
+                key={v.slug}
+                scope="col"
+                className="border-b border-line px-1.5 py-3 align-top font-normal sm:px-3"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-(--radius-control) bg-sand md:aspect-[2/1]">
+                  <Image
+                    src={photo(v.photos[0])}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 340px, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <Link
+                  href={`/venues/${v.slug}`}
+                  className="mt-2 block font-display text-base leading-tight hover:underline sm:text-xl"
+                >
+                  {v.name}
+                </Link>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([title, cell]) => (
+            <Fragment key={title}>
+              {/* Small screens: the attribute name sits above its values. */}
+              <tr className="md:hidden">
+                <th colSpan={columns.length} scope="colgroup" className="px-1.5 pt-5 font-bold">
+                  {title}
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(([title, cell]) => (
-              <tr key={title} className="border-t border-hairline-soft align-top">
-                <th scope="row" className="py-5 pr-3 text-sm font-bold">
+              </tr>
+              <tr className="border-b border-line align-top">
+                <th scope="row" className="hidden py-5 pr-4 font-bold md:table-cell">
                   {title}
                 </th>
                 {columns.map((v) => (
-                  <td key={v.slug} className="px-3 py-5">
+                  <td key={v.slug} className="px-1.5 py-3 break-words sm:px-3 md:py-5">
                     {cell(v)}
                   </td>
                 ))}
               </tr>
+            </Fragment>
+          ))}
+          <tr>
+            <td className="hidden md:table-cell" />
+            {columns.map((v) => (
+              <td key={v.slug} className="px-1.5 py-5 sm:px-3">
+                <Button asChild variant="secondary" size="small">
+                  <Link href={`/enquiry?venue=${v.slug}`}>
+                    Enquire<span className="sr-only"> about {v.name}</span>
+                  </Link>
+                </Button>
+              </td>
             ))}
-            <tr className="border-t border-hairline-soft">
-              <td />
-              {columns.map((v) => (
-                <td key={v.slug} className="px-3 py-5">
-                  <Button asChild variant="buy">
-                    <Link href={`/enquiry?venue=${v.slug}`}>Enquire</Link>
-                  </Button>
-                </td>
-              ))}
-            </tr>
-          </tbody>
-        </table>
-      </div>
+          </tr>
+        </tbody>
+      </table>
     </>
   );
 }

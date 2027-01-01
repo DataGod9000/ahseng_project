@@ -1,15 +1,18 @@
 "use client";
 
+import { Heart } from "lucide-react";
 import { useShortlist } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 export function SaveButton({
   slug,
   name,
+  variant = "photo",
   className,
 }: {
   slug: string;
   name: string;
+  variant?: "photo" | "labelled";
   className?: string;
 }) {
   const [saved, setSaved] = useShortlist();
@@ -21,15 +24,15 @@ export function SaveButton({
       aria-label={`${active ? "Remove" : "Save"} ${name}`}
       onClick={() => setSaved(active ? saved.filter((s) => s !== slug) : [...saved, slug])}
       className={cn(
-        "inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-ink-deep transition-colors hover:bg-soft focus-visible:outline-2 focus-visible:outline-focus",
-        active && "bg-ink-deep text-white hover:bg-charcoal",
+        "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full transition-colors duration-200",
+        variant === "photo"
+          ? "size-11 bg-surface hover:bg-sage-tint"
+          : "h-12 border border-line-strong px-5 text-[15px] font-semibold hover:border-ink",
         className,
       )}
     >
-      <span aria-hidden className="text-lg leading-none">
-        {active ? "♥" : "♡"}
-      </span>
-      {active ? "Saved" : "Save"}
+      <Heart aria-hidden className={cn("size-5", active && "fill-forest text-forest")} />
+      {variant === "labelled" && (active ? "Saved" : "Save")}
     </button>
   );
 }

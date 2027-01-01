@@ -9,5 +9,4 @@ npm ci
 npm run dev    # http://localhost:3000
 ```
 
-Design: `docs/design/DESIGN.md` (Meta-inspired style guide from VoltAgent/awesome-design-md, MIT).
-Style only: no Meta names or logos, and Montserrat in place of the proprietary font.
+Design: `docs/design/` (benchmark, design system, page blueprints, asset licences, QA, screenshots).

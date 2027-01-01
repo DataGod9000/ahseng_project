@@ -6,6 +6,8 @@ export type Package = {
   inclusions: string[];
 };
 
+export type Setting = "Indoor" | "Outdoor" | "Indoor and outdoor";
+
 export type Venue = {
   slug: string;
   name: string;
@@ -16,6 +18,7 @@ export type Venue = {
   tagline: string;
   description: string;
   photos: string[];
+  setting: Setting;
   features: string[];
   packages: Package[];
 };
@@ -24,6 +27,7 @@ export type Venue = {
 export const venues: Venue[] = [
   {
     slug: "marigold-grand-ballroom",
+    setting: "Indoor",
     name: "Marigold Grand Ballroom",
     type: "Hotel ballroom",
     area: "Orchard",
@@ -53,6 +57,7 @@ export const venues: Venue[] = [
   },
   {
     slug: "fern-and-frond-garden",
+    setting: "Indoor and outdoor",
     name: "Fern & Frond Garden",
     type: "Garden",
     area: "Dempsey",
@@ -81,6 +86,7 @@ export const venues: Venue[] = [
   },
   {
     slug: "harbour-lantern-terrace",
+    setting: "Outdoor",
     name: "Harbour Lantern Terrace",
     type: "Waterfront",
     area: "Marina Bay",
@@ -109,6 +115,7 @@ export const venues: Venue[] = [
   },
   {
     slug: "saffron-shophouse",
+    setting: "Indoor and outdoor",
     name: "The Saffron Shophouse",
     type: "Heritage",
     area: "Joo Chiat",
@@ -132,6 +139,7 @@ export const venues: Venue[] = [
   },
   {
     slug: "olive-table",
+    setting: "Indoor",
     name: "Olive Table",
     type: "Restaurant",
     area: "Tiong Bahru",
@@ -160,6 +168,7 @@ export const venues: Venue[] = [
   },
   {
     slug: "celadon-hall",
+    setting: "Indoor",
     name: "Celadon Hall",
     type: "Banquet hall",
     area: "Tanjong Pagar",
@@ -189,6 +198,7 @@ export const venues: Venue[] = [
   },
   {
     slug: "kite-hill-pavilion",
+    setting: "Indoor and outdoor",
     name: "Kite Hill Pavilion",
     type: "Garden",
     area: "Mount Faber",
@@ -216,6 +226,7 @@ export const venues: Venue[] = [
   },
   {
     slug: "juniper-bay-resort",
+    setting: "Indoor and outdoor",
     name: "Juniper Bay Resort",
     type: "Resort",
     area: "Sentosa",
