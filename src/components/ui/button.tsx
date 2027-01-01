@@ -4,14 +4,13 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex min-h-10 items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-700 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-700",
   {
     variants: {
       variant: {
         primary: "bg-sage-700 text-white hover:bg-sage-800",
-        outline: "border border-stone-400 bg-white text-charcoal hover:bg-stone-100",
-        ghost: "text-charcoal hover:bg-stone-200/60",
-        danger: "bg-red-800 text-white hover:bg-red-900",
+        outline: "border border-stone-400 text-charcoal hover:border-charcoal hover:bg-white",
+        light: "bg-ivory text-charcoal hover:bg-white",
       },
     },
     defaultVariants: { variant: "primary" },

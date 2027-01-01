@@ -1,15 +1,12 @@
 # Status
 
-**Progress:** 1/6 checkpoints verified · **Current:** CP02 data, auth, wedding plan
+**Current:** MVP 1 frontend prototype, awaiting owner review.
 
-| ID                         | Status      | Branch                  | Tests                  | Recovery reference |
-| -------------------------- | ----------- | ----------------------- | ---------------------- | ------------------ |
-| CP01 Foundation            | PASS        | feature/cp01-foundation | unit 2/2, build, smoke | checkpoint/cp01    |
-| CP02 Data + auth           | NOT STARTED |                         |                        |                    |
-| CP03 Venue catalogue       | NOT STARTED |                         |                        |                    |
-| CP04 Selection + enquiries | NOT STARTED |                         |                        |                    |
-| CP05 Notifications         | NOT STARTED |                         |                        |                    |
-| CP06 Hardening             | NOT STARTED |                         |                        |                    |
+| Item                           | State                                                                        | Reference                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Frontend prototype (7 screens) | Build, lint and browser walkthrough pass; no automated tests (not requested) | feature/mvp1-frontend-prototype, checkpoint/frontend-prototype-v1 |
+| CP01 foundation                | PASS                                                                         | checkpoint/cp01                                                   |
+| CP02 data and auth             | Suspended, unverified                                                        | local branch feature/cp02-data-auth (not pushed)                  |
+| CP03 to CP06                   | Suspended                                                                    |                                                                   |
 
-**Risks:** `gh` is not installed, so pull requests are opened by the owner from compare links.
-**Decisions needed:** none.
+**Next:** owner feedback on look, navigation and content.
