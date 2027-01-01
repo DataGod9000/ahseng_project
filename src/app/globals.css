@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #faf7f0;
+  --color-charcoal: #2d2d2b;
+  --color-sage-100: #e6ece3;
+  --color-sage-700: #4f6149;
+  --color-sage-800: #3e4d39;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
