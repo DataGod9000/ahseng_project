@@ -1,4 +1,4 @@
 export const field =
-  "mt-2 h-12 w-full rounded-full border border-stone-300 bg-white px-5 text-base tracking-normal normal-case text-charcoal focus-visible:outline-2 focus-visible:outline-sage-700";
-export const label = "block text-xs font-medium tracking-[0.18em] text-stone-600 uppercase";
-export const eyebrow = "text-xs font-medium tracking-[0.25em] text-sage-700 uppercase";
+  "mt-1.5 h-11 w-full rounded-lg border border-hairline bg-white px-3 text-base font-normal text-ink focus-visible:border-focus focus-visible:outline-1 focus-visible:outline-focus";
+export const label = "block text-sm font-bold text-ink";
+export const eyebrow = "text-sm font-bold text-steel";

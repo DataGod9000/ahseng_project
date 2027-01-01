@@ -11,8 +11,8 @@ export default function PlanPage() {
     <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-12 sm:px-8 lg:grid-cols-2">
       <div>
         <p className={eyebrow}>Preferences</p>
-        <h1 className="mt-3 text-5xl">Our wedding plan</h1>
-        <p className="mt-4 mb-8 text-stone-600">A few details help us show what fits.</p>
+        <h1 className="mt-2 text-3xl sm:text-5xl">Our wedding plan</h1>
+        <p className="mt-4 mb-8 text-steel">A few details help us show what fits.</p>
         <Preferences />
       </div>
       <div className="relative hidden overflow-hidden rounded-3xl lg:block">

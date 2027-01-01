@@ -21,7 +21,7 @@ export function EnquiryForm({ initial }: { initial: string }) {
 
   if (sent) {
     return (
-      <div role="status" className="rounded-3xl bg-sage-100 p-8">
+      <div role="status" className="rounded-3xl bg-soft p-8">
         <h2 className="text-3xl">This is where your confirmation appears</h2>
         <p className="mt-3">
           Prototype only: <strong>nothing was sent</strong> to {venue.name}. No booking has been
@@ -94,12 +94,14 @@ export function EnquiryForm({ initial }: { initial: string }) {
         <textarea
           rows={5}
           placeholder="Tell the venue about your day…"
-          className={`${field} h-auto rounded-2xl py-3`}
+          className={`${field} h-auto py-3`}
         />
       </label>
       <div className="sm:col-span-2">
-        <Button type="submit">Preview enquiry</Button>
-        <p className="mt-3 text-sm text-stone-600">Prototype: nothing is sent or stored.</p>
+        <Button type="submit" variant="buy">
+          Preview enquiry
+        </Button>
+        <p className="mt-3 text-sm text-steel">Prototype: nothing is sent or stored.</p>
       </div>
     </form>
   );

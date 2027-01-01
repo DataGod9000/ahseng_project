@@ -40,7 +40,7 @@ export function Preferences() {
         />
       </label>
       <label className={label}>
-        Guests: <span className="text-charcoal">{value.guests}</span>
+        Guests: <span className="font-normal">{value.guests}</span>
         <input
           type="range"
           min="20"
@@ -48,11 +48,11 @@ export function Preferences() {
           step="10"
           value={value.guests}
           onChange={(e) => update({ guests: Number(e.target.value) })}
-          className="mt-4 w-full accent-sage-700"
+          className="mt-4 w-full accent-cobalt"
         />
       </label>
       <label className={label}>
-        Venue budget: <span className="text-charcoal">{sgd(value.budget)}</span>
+        Venue budget: <span className="font-normal">{sgd(value.budget)}</span>
         <input
           type="range"
           min="3000"
@@ -60,10 +60,10 @@ export function Preferences() {
           step="1000"
           value={value.budget}
           onChange={(e) => update({ budget: Number(e.target.value) })}
-          className="mt-4 w-full accent-sage-700"
+          className="mt-4 w-full accent-cobalt"
         />
       </label>
-      <p className="rounded-2xl bg-sage-100 p-4 text-sm">
+      <p className="rounded-2xl bg-soft p-4 text-sm">
         That is about <strong>{sgd(perGuest)} per guest</strong> for the venue and food.
       </p>
       <div className="grid gap-5 sm:grid-cols-2">
@@ -102,7 +102,7 @@ export function Preferences() {
           </Link>
         </Button>
       </div>
-      <p role="status" className="text-sm text-sage-700">
+      <p role="status" className="text-sm text-steel">
         {saved ? "Saved in this browser." : ""}
       </p>
     </form>

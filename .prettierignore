@@ -5,3 +5,5 @@ package-lock.json
 docs/PRD.md
 docs/OPERATING.md
 prisma/migrations
+
+docs/design

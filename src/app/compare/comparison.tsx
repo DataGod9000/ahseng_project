@@ -41,13 +41,13 @@ export function Comparison({ ids }: { ids: string[] }) {
           const total = estimate(p, plan.guests);
           return (
             <div key={p.name} className="mb-5 last:mb-0">
-              <p className="text-sm text-stone-600">
+              <p className="text-sm text-steel">
                 {p.name} · {priceLabel(p)}
               </p>
-              <p className="font-display text-3xl">
+              <p className="text-2xl font-medium text-ink-deep">
                 {total === undefined ? "On request" : sgd(total)}
               </p>
-              <p className="text-sm text-stone-600">{p.inclusions.join(", ")}</p>
+              <p className="text-sm text-steel">{p.inclusions.join(", ")}</p>
               {total !== undefined && total > plan.budget && (
                 <p className="text-sm text-amber-800">{sgd(total - plan.budget)} over budget</p>
               )}
@@ -74,7 +74,7 @@ export function Comparison({ ids }: { ids: string[] }) {
 
   return (
     <>
-      <p className="mt-4 text-stone-600">
+      <p className="mt-4 text-steel">
         {isSample
           ? "Showing a sample comparison. Save two or more venues to compare your own."
           : `Based on ${plan.guests} guests and a ${sgd(plan.budget)} venue budget.`}{" "}
@@ -94,7 +94,7 @@ export function Comparison({ ids }: { ids: string[] }) {
               <td className="w-36" />
               {columns.map((v) => (
                 <th key={v.slug} scope="col" className="px-3 pb-5 align-top font-normal">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
                     <Image
                       src={photo(v.photos[0])}
                       alt=""
@@ -103,7 +103,7 @@ export function Comparison({ ids }: { ids: string[] }) {
                       className="object-cover"
                     />
                   </div>
-                  <Link href={`/venues/${v.slug}`} className="mt-3 block font-display text-2xl">
+                  <Link href={`/venues/${v.slug}`} className="mt-3 block text-lg font-bold">
                     {v.name}
                   </Link>
                 </th>
@@ -112,11 +112,8 @@ export function Comparison({ ids }: { ids: string[] }) {
           </thead>
           <tbody>
             {rows.map(([title, cell]) => (
-              <tr key={title} className="border-t border-stone-300 align-top">
-                <th
-                  scope="row"
-                  className="py-5 pr-3 text-xs font-medium tracking-[0.15em] text-stone-600 uppercase"
-                >
+              <tr key={title} className="border-t border-hairline-soft align-top">
+                <th scope="row" className="py-5 pr-3 text-sm font-bold">
                   {title}
                 </th>
                 {columns.map((v) => (
@@ -126,11 +123,11 @@ export function Comparison({ ids }: { ids: string[] }) {
                 ))}
               </tr>
             ))}
-            <tr className="border-t border-stone-300">
+            <tr className="border-t border-hairline-soft">
               <td />
               {columns.map((v) => (
                 <td key={v.slug} className="px-3 py-5">
-                  <Button asChild variant="outline">
+                  <Button asChild variant="buy">
                     <Link href={`/enquiry?venue=${v.slug}`}>Enquire</Link>
                   </Button>
                 </td>

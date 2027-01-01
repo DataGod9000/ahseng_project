@@ -17,7 +17,7 @@ export default async function EnquiryPage({
     <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-12 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
       <div>
         <p className={eyebrow}>Say hello</p>
-        <h1 className="mt-3 mb-8 text-5xl">Venue enquiry</h1>
+        <h1 className="mt-2 mb-8 text-3xl sm:text-5xl">Venue enquiry</h1>
         <EnquiryForm key={slug} initial={slug} />
       </div>
       <div className="relative hidden overflow-hidden rounded-3xl lg:block">

@@ -15,7 +15,7 @@ export default async function VenuesPage({
   return (
     <div className="mx-auto max-w-7xl px-5 pt-12 sm:px-8">
       <p className={eyebrow}>Discover</p>
-      <h1 className="mt-3 text-5xl">Wedding venues in Singapore</h1>
+      <h1 className="mt-2 text-3xl sm:text-5xl">Wedding venues in Singapore</h1>
       <Explorer key={JSON.stringify(initial)} initial={initial} />
     </div>
   );

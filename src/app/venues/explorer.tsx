@@ -32,7 +32,7 @@ export function Explorer({ initial }: { initial: Filters }) {
     <>
       <form
         onSubmit={(event) => event.preventDefault()}
-        className="mt-10 grid gap-4 rounded-3xl border border-stone-200 bg-white/60 p-5 sm:grid-cols-2 lg:grid-cols-4"
+        className="mt-10 grid gap-4 rounded-2xl border border-hairline-soft p-6 sm:grid-cols-2 lg:grid-cols-4"
       >
         <label className={label}>
           Search
@@ -74,19 +74,19 @@ export function Explorer({ initial }: { initial: Filters }) {
         </label>
       </form>
       <div className="mt-8 flex items-center justify-between gap-4">
-        <p role="status" className="text-sm text-stone-600">
+        <p role="status" className="text-sm text-steel">
           {results.length} {results.length === 1 ? "venue" : "venues"}
         </p>
         <button
           type="button"
           onClick={() => setFilters(empty)}
-          className="cursor-pointer text-sm underline underline-offset-4"
+          className="cursor-pointer text-sm font-bold text-cobalt-deep"
         >
           Clear filters
         </button>
       </div>
       {results.length ? (
-        <div className="mt-6 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((venue) => (
             <VenueCard key={venue.slug} venue={venue} />
           ))}
@@ -94,7 +94,7 @@ export function Explorer({ initial }: { initial: Filters }) {
       ) : (
         <div className="py-20 text-center">
           <h2 className="text-3xl">No venues match yet</h2>
-          <p className="mt-3 text-stone-600">Try a different guest count or budget.</p>
+          <p className="mt-3 text-steel">Try a different guest count or budget.</p>
           <Button className="mt-6" variant="outline" onClick={() => setFilters(empty)}>
             Show all venues
           </Button>

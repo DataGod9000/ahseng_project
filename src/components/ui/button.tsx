@@ -4,13 +4,16 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-sm font-medium tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-700",
+  "inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
   {
     variants: {
       variant: {
-        primary: "bg-sage-700 text-white hover:bg-sage-800",
-        outline: "border border-stone-400 text-charcoal hover:border-charcoal hover:bg-white",
-        light: "bg-ivory text-charcoal hover:bg-white",
+        primary: "bg-black text-white hover:bg-charcoal",
+        // Cobalt is reserved for the purchase-like action: enquiring.
+        buy: "bg-cobalt text-white hover:bg-cobalt-deep",
+        outline: "border-2 border-ink-deep/15 text-ink-deep hover:border-ink-deep",
+        light: "bg-white text-ink-deep hover:bg-soft",
+        ghostLight: "border-2 border-white text-white hover:bg-white/15",
       },
     },
     defaultVariants: { variant: "primary" },
